@@ -1,0 +1,46 @@
+name: Presentation
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Site checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check JavaScript syntax
+        run: |
+          for file in *.js assets/*.js; do node --check "$file"; done
+      - name: Check slides and local assets
+        run: |
+          python3 - <<'PY'
+          from html.parser import HTMLParser
+          from pathlib import Path
+
+          class Slides(HTMLParser):
+              count = 0
+
+              def handle_starttag(self, tag, attrs):
+                  attrs = dict(attrs)
+                  if tag == 'section' and 'slide' in attrs.get('class', '').split():
+                      self.count += 1
+                  if tag in ('img', 'script', 'link'):
+                      source = attrs['href' if tag == 'link' else 'src']
+                      assert not Path(source).is_absolute() and '..' not in Path(source).parts
+                      assert Path(source).is_file(), source
+
+          deck = Slides()
+          deck.feed(Path('index.html').read_text(encoding='utf-8'))
+          assert deck.count == 8, deck.count
+          for item in ['sky.webp', 'onest.ttf', 'OFL.txt'] + [f'view-{i}.webp' for i in range(10)]:
+              assert (Path('assets') / item).stat().st_size > 0, item
+          PY

@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#070611">
+  <meta name="author" content="Мельников Семён">
+  <title>Чёрные дыры — Мельников Семён</title>
+  <link rel="icon" href="mark.svg">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="assets/flow.js"></script>
+  <script defer src="space.js"></script>
+  <script defer src="diagrams.js"></script>
+  <script defer src="show.js"></script>
+</head>
+<body>
+  <svg aria-hidden="true" class="icons" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3.5 12h17M13.5 5l7 7-7 7"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M8.5 4H4v4.5M15.5 4H20v4.5M8.5 20H4v-4.5m11.5 4.5H20v-4.5"/></symbol>
+    <symbol id="shrink" viewBox="0 0 24 24"><path d="M4 8.5h4.5V4m7 0v4.5H20M8.5 20v-4.5H4m11.5 4.5v-4.5H20"/></symbol>
+    <symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></symbol>
+    <symbol id="rotate" viewBox="0 0 32 26"><path d="M10 18C-3 16-1 7 16 7s20 11 0 12m3-4-4.5 4 4.5 3.5"/><path d="M12 12a5 10 0 1 1 8 0" opacity=".65"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="refresh" viewBox="0 0 24 24"><path d="M4 5v6h6M4 10a8.1 8.1 0 1 1 .8 6"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path d="M6 4v16l13-8Z" fill="currentColor"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="3.3"/></symbol>
+  </svg>
+
+  <div class="sky" aria-hidden="true"></div>
+  <div id="universe" aria-hidden="true">
+    <img id="still" src="assets/view-1.webp" alt="">
+    <canvas id="space"></canvas>
+  </div>
+  <div class="veil"></div>
+  <canvas id="stars" aria-hidden="true"></canvas>
+  <header>
+    <div class="identity">
+      <button id="home" aria-label="Горизонт. Вернуться к началу"><img src="mark.svg" alt=""><span>Горизонт</span></button>
+      <span class="byline"><span>Сделал</span> Мельников Семён</span>
+    </div>
+    <div class="tools">
+      <button id="chapters" class="glass" aria-label="Содержание" aria-haspopup="dialog"><svg><use href="#grid"/></svg><span>Содержание</span></button>
+      <button id="sound" class="glass round" title="Включить звуковой фон" aria-label="Звуковой фон" aria-pressed="false">
+        <svg viewBox="0 0 24 24"><path d="M3 10v4"/><path d="M7.5 6v12"/><path d="M12 3.5v17"/><path d="M16.5 8v8"/><path d="M21 10v4"/></svg>
+      </button>
+      <button id="full" class="glass round" title="На весь экран (F)" aria-label="На весь экран"><svg><use href="#expand"/></svg></button>
+    </div>
+  </header>
+
+  <main>
+    <section class="slide active" id="start" data-title="Чёрные дыры">
+      <div class="copy">
+        <div class="kicker">Астрофизика</div>
+        <h1 aria-label="Чёрные дыры">Чёрные<br><span>дыры</span></h1>
+        <p>Области пространства-времени, откуда<br class="wide"> не&nbsp;может выбраться даже свет.</p>
+        <button id="begin" class="primary">Исследовать <svg><use href="#arrow"/></svg></button>
+      </div>
+      <div id="model" tabindex="0" role="group" aria-label="Трёхмерная модель чёрной дыры. Перетаскивайте мышью или используйте клавиши W, A, S, D. Двойной щелчок вернёт исходный вид.">
+        <span class="drag"><svg><use href="#rotate"/></svg> Вращайте модель</span>
+        <button id="reset" class="glass" hidden><svg><use href="#refresh"/></svg>Вернуть ракурс</button>
+      </div>
+    </section>
+    <section class="slide" id="birth" data-title="Рождение чёрной дыры" hidden>
+      <div class="copy">
+        <div class="kicker">Коллапс звезды</div>
+        <h2>Рождение <br>чёрной дыры</h2>
+        <p>Гравитация преодолевает давление, и ядро звезды сжимается. Если массы достаточно, возникает горизонт событий.</p>
+        <div class="formula"><i>R</i><sub>s</sub> = <span class="frac"><span>2<i>GM</i></span><span><i>c</i>²</span></span></div>
+        <p class="note"><i>G</i> — гравитационная постоянная, <i>c</i> — скорость света. Модель без вращения и заряда.</p>
+        <label class="control glass" for="mass"><span>Масса <i>M</i> в массах Солнца</span><output id="mass-out" for="mass"></output><input type="range" id="mass" min="3" max="20" value="10" step="1"></label>
+      </div>
+      <div class="visual"><canvas aria-label="Сжатие звёздного ядра и радиус горизонта"></canvas><button id="collapse" class="minor glass"><svg><use href="#refresh"/></svg> Повторить коллапс</button></div>
+    </section>
+    <section class="slide" id="layers" data-title="Анатомия" hidden>
+      <div class="copy">
+        <div class="kicker">Устройство чёрной дыры</div>
+        <h2>Анатомия</h2>
+        <div class="layers" role="group" aria-label="Слои модели">
+          <button aria-pressed="true"><span>Горизонт событий</span><small>За этой границей все пути в будущее ведут внутрь. Твёрдой поверхности здесь нет.</small></button>
+          <button aria-pressed="false"><span>Фотонная сфера</span><small>На радиусе 1,5 Rₛ свет может двигаться по кругу. Малейшее отклонение разрушает орбиту.</small></button>
+          <button aria-pressed="false"><span>Аккреционный диск</span><small>Газ закручивается, нагревается и излучает свет. У изолированной чёрной дыры диска может не быть.</small></button>
+        </div>
+        <p class="note">В центре классическая теория предсказывает сингулярность. Как устроена эта область, пока неизвестно.</p>
+      </div>
+      <div class="visual"><canvas aria-label="Чёрная дыра без вращения, вид сверху. Выберите один из трёх слоёв."></canvas></div>
+    </section>
+    <section class="slide" id="light" data-title="Путь света" hidden>
+      <div class="copy">
+        <div class="kicker">Гравитационная линза</div>
+        <h2>Путь света</h2>
+        <p>Масса искривляет пространство-время. Если луч издалека смещён от оси на величину <i>b</i> меньше порога, он пересечёт горизонт. Если больше, он уйдёт вдаль.</p>
+        <div class="formula"><i>b</i><sub>кр</sub> = <span class="frac"><span>3√3</span><span>2</span></span> <i>R</i><sub>s</sub> ≈ 2,60 <i>R</i><sub>s</sub></div>
+        <p class="note">Порог захвата света издалека задаёт видимый радиус тени. Она больше горизонта.</p>
+        <label class="control glass" for="impact"><span>Параметр <i>b</i> первого луча</span><output id="impact-out" for="impact"></output><input type="range" id="impact" min="1.25" max="4.65" value="3.25" step=".01"></label>
+      </div>
+      <div class="visual"><canvas aria-label="Две траектории света у чёрной дыры. Золотой луч всегда пересекает горизонт."></canvas><div class="legend"><span id="ray-result"></span><span>Второй · захват</span></div></div>
+    </section>
+    <section class="slide" id="time" data-title="Ход времени" hidden>
+      <div class="copy">
+        <div class="kicker">Теория относительности</div>
+        <h2>Ход времени</h2>
+        <p>Если удерживать часы неподвижно над горизонтом, они отсчитают меньше секунд, чем такие же часы вдали.</p>
+        <div class="formula">Δ<i>τ</i> = Δ<i>t</i> <span class="root">√</span><span class="over">1 − <span class="frac"><span><i>R</i><sub>s</sub></span><span><i>r</i></span></span></span></div>
+        <p class="note">Δτ — время у чёрной дыры, Δt — время вдали. В точке наблюдения свои часы всегда идут как обычно.</p>
+        <label class="control glass" for="radius"><span>Радиус <i>r</i> от центра</span><output id="radius-out" for="radius"></output><input type="range" id="radius" min="1" max="600" value="40" step="1"></label>
+      </div>
+      <div class="visual"><canvas aria-label="Сколько времени пройдёт на двух часах за одну минуту вдали"></canvas><p class="under" id="elapsed" aria-live="polite"></p></div>
+    </section>
+    <section class="slide" id="tides" data-title="Приливные силы" hidden>
+      <div class="copy">
+        <div class="kicker">Спагеттификация</div>
+        <h2>Приливные <br>силы</h2>
+        <p>Ближний край тела падает с бо́льшим ускорением. Тело вытягивается вдоль направления падения и сжимается с боков.</p>
+        <div class="formula">Δ<i>a</i> ≈ <span class="frac"><span>2<i>GM</i> · <i>L</i></span><span><i>r</i>³</span></span></div>
+        <p class="note">Разность ускорений на отрезке длиной <i>L</i> вдоль радиуса, когда <i>L</i> намного меньше <i>r</i>.</p>
+        <label class="control glass" for="distance"><span>Расстояние до центра</span><output id="distance-out" for="distance"></output><input type="range" id="distance" min="3" max="12" value="6" step=".1"></label>
+      </div>
+      <div class="visual"><canvas aria-label="Деформация облака частиц у чёрной дыры"></canvas><p class="under" id="force"></p></div>
+    </section>
+    <section class="slide" id="waves" data-title="Слияние" hidden>
+      <div class="copy">
+        <div class="kicker">Гравитационные волны</div>
+        <h2>Слияние</h2>
+        <p>Две чёрные дыры сближаются и вращаются всё быстрее. Растёт и частота гравитационных волн. После слияния колебания затухают.</p>
+        <div class="formula">36 <i>M</i><sub>☉</sub> + 29 <i>M</i><sub>☉</sub> → 62 <i>M</i><sub>☉</sub></div>
+        <p class="note">Оценки LIGO для сигнала GW150914 от 14 сентября 2015 года. Волны унесли энергию, эквивалентную примерно трём массам Солнца.</p>
+        <div class="pair"><button class="minor glass" id="freeze"><svg><use href="#pause"/></svg><span>Пауза</span></button><button class="minor glass" id="again"><svg><use href="#refresh"/></svg>Сначала</button></div>
+      </div>
+      <div class="visual"><canvas aria-label="Анимация сближения и схематический график гравитационной волны"></canvas></div>
+    </section>
+    <section class="slide" id="evidence" data-title="Тень на снимке" hidden>
+      <div class="copy">
+        <div class="kicker">Телескоп горизонта событий</div>
+        <h2>Тень <br>на снимке</h2>
+        <p>Радиотелескопы по всей Земле работали как один. Мы видим излучение горячего газа и тень, которую создаёт захват света.</p>
+        <p class="note">Цвет условный. Чем ярче участок кольца, тем сильнее радиоизлучение. Масштаб снимков различается.</p>
+        <div class="pair"><button class="primary" id="replay"><svg><use href="#refresh"/></svg>В начало</button><button class="minor glass" id="sources" aria-haspopup="dialog">Источники</button></div>
+      </div>
+      <div class="observations">
+        <figure><div><img src="assets/m87.jpg" alt="Вокруг тени M87* видна яркая оранжевая дуга внизу"></div><figcaption>M87*<small>2019 &nbsp; / &nbsp; 6,5 млрд M<sub>☉</sub></small></figcaption></figure>
+        <figure><div><img src="assets/sgr.jpg" alt="Кольцо излучения вокруг тени в центре Млечного Пути"></div><figcaption>Стрелец A*<small>2022 &nbsp; / &nbsp; 4 млн M<sub>☉</sub></small></figcaption></figure>
+        <p>Изображения © EHT Collaboration &nbsp;·&nbsp; ESO &nbsp;·&nbsp; <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="page"><span id="current">01</span><span class="slash">/</span><span>08</span></div>
+    <nav aria-label="Переход по слайдам"></nav>
+    <div class="pager">
+      <button class="glass round" id="prev" title="Назад (←)" aria-label="Предыдущий слайд" disabled><svg><use href="#arrow"/></svg></button>
+      <button class="glass round" id="next" title="Далее (→)" aria-label="Следующий слайд"><svg><use href="#arrow"/></svg></button>
+    </div>
+  </footer>
+  <div id="announce" class="sr" aria-live="polite"></div>
+  <dialog id="menu" class="glass" aria-labelledby="menu-title">
+    <div class="modal-head"><h3 id="menu-title">Содержание</h3><button class="glass round close" aria-label="Закрыть"><svg><use href="#close"/></svg></button></div>
+    <div id="items"></div>
+    <div class="modal-foot"><button id="references">Источники и модели ↗</button><span>← &nbsp; → &nbsp; Переключение</span></div>
+  </dialog>
+  <dialog id="refs" class="glass" aria-labelledby="ref-title">
+    <div class="modal-head"><h3 id="ref-title">Источники и модели</h3><button class="glass round close" aria-label="Закрыть"><svg><use href="#close"/></svg></button></div>
+    <p>В расчётах используется модель Шварцшильда без вращения и заряда. M<sub>☉</sub> — масса Солнца, Rₛ — радиус горизонта. На обложке лучи рассчитаны в этой геометрии, цвет и свечение диска художественные. Коллапс, деформация тела и слияние показаны схематично.</p>
+    <div id="links">
+      <a href="https://science.nasa.gov/universe/black-holes/anatomy/">NASA · Строение чёрной дыры</a>
+      <a href="https://assets.press.princeton.edu/chapters/s4-10772.pdf#page=34">Princeton · Радиус и замедление времени</a>
+      <a href="https://arxiv.org/abs/0803.2468">Бисноватый-Коган и Цупко · Линзирование</a>
+      <a href="https://webhome.phy.duke.edu/~muller/Talks/GreinerMemorial2017.pdf#page=6">Университет Дьюка · Приливные силы</a>
+      <a href="https://ligo.org/science-summaries/gw150914/">LIGO · Первое обнаружение волн</a>
+      <a href="https://www.eso.org/public/images/eso1907a/">ESO · Снимок M87* (2019)</a>
+      <a href="https://www.eso.org/public/images/eso2208-eht-mwa/">ESO · Снимок Стрельца A* (2022)</a>
+    </div>
+    <p>Снимки EHT Collaboration показаны с кадрированием. Для перехода по ссылкам нужен интернет.</p>
+  </dialog>
+</body>
+</html>
